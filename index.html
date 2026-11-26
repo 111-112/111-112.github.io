@@ -244,6 +244,7 @@ footer{padding:56px 0 40px;margin-top:80px;border-top:1px solid var(--line)}
 
 /* modal */
 dialog.modal{border:0;padding:0;width:min(1080px,calc(100% - 24px));max-height:calc(100vh - 32px);border-radius:22px;background:var(--card);color:var(--ink);box-shadow:0 40px 100px rgba(0,0,0,.4);margin:auto}
+dialog.modal:focus{outline:none}
 dialog.modal::backdrop{background:rgba(18,18,22,.6);backdrop-filter:blur(4px)}
 .mh{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:5}
 .mh h3{font-size:17px;font-weight:800;line-height:1.4}
@@ -287,6 +288,14 @@ html[dir=rtl] .toast.show{transform:translate(50%,0)}
   section.sec{padding:70px 0 20px}
   .stats{gap:22px}
   .mb{padding:10px}
+}
+@media (max-width:720px){
+  dialog.modal{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0;inset:0}
+  .mh{padding:10px 12px;gap:10px}
+  .mh .u{display:none}
+  .mh h3{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+  .mh .x{width:40px;height:40px}
+  .mb{max-height:calc(100dvh - 61px);height:calc(100dvh - 61px);padding:10px 10px 24px;-webkit-overflow-scrolling:touch}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 /* ===== shared demo kit ===== */
@@ -432,22 +441,55 @@ html[dir=rtl] .dm .notch{transform:translateX(50%)}
 .dm .drop:hover{border-color:var(--c);background:var(--cl)}
 .dm svg.ch{width:100%;height:auto;overflow:visible}
 
-@media (max-width:760px){
-  .dm .lay{grid-template-columns:1fr}
-  .dm .side{flex-direction:row;overflow:auto;padding:8px}
+/* ===== responsive: by the demo's own width (container), so previews stay desktop-like ===== */
+.dmw{container-type:inline-size;container-name:dm}
+@container dm (max-width:700px){
+  .dm{font-size:14px;border-radius:14px}
+  .dm .top{flex-wrap:wrap;padding:12px 14px;row-gap:8px}
+  .dm .top .sp{flex-basis:0}
+  .dm .body,.dm .main{padding:12px}
+  .dm .lay{grid-template-columns:minmax(0,1fr)!important;min-height:0}
+  .dm .side{flex-direction:row;overflow-x:auto;padding:8px;gap:4px;scrollbar-width:none}
+  .dm .side::-webkit-scrollbar{display:none}
   .dm .side .hd,.dm .side .ft{display:none}
-  .dm .side button{width:auto;white-space:nowrap}
-  .dm .kpis{grid-template-columns:1fr 1fr}
-  .dm .g2,.dm .g3,.dm .shero{grid-template-columns:1fr}
-  .dm .prods{grid-template-columns:1fr 1fr}
-  .dm .idel{grid-template-columns:1fr;height:auto}
+  .dm .side button{width:auto;white-space:nowrap;flex:none;padding:8px 12px}
+  .dm .kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .dm .kpi b{font-size:17px}
+  .dm .g2,.dm .g3{grid-template-columns:minmax(0,1fr)!important}
+  .dm .shero{grid-template-columns:minmax(0,1fr);padding:20px 14px}
+  .dm .shero .ph{display:none}
+  .dm .shero h4{font-size:19px}
+  .dm .snav{flex-wrap:wrap;gap:6px 14px;padding:12px 14px}
+  .dm .snav .sp{display:none}
+  .dm .prods{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dm .idel{grid-template-columns:minmax(0,1fr);height:auto}
   .dm .tree{display:none}
-  .dm .ai .chat{height:220px}
-  .dm .kan{grid-template-columns:1fr 1fr}
-  .dm .hide-m{display:none}
-  .dm table{font-size:11.5px}
+  .dm .code{max-height:240px}
+  .dm .ai{border-inline-start:0;border-top:1px solid #252833}
+  .dm .ai .chat{height:240px}
+  .dm .kan{grid-template-columns:repeat(4,minmax(150px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+  .dm .kan .col{scroll-snap-align:start}
+  .dm .hide-m{display:none!important}
+  .dm .show-m{display:flex!important}
+  .dm table{font-size:12px}
   .dm .tw{overflow-x:auto}
+  .dm .chat{height:min(380px,55vh)}
+  .dm .msg{max-width:86%}
+  .dm .btn{min-height:38px}
+  .dm .btn.sm{min-height:32px}
+  .dm .chip{padding:7px 13px}
+  .dm input,.dm select,.dm textarea{font-size:16px;padding:10px 12px}
+  .dm .term{height:auto!important;max-height:220px}
+  .dm .slots{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .dm .roster-side{order:2}
+  /* phone mockups become the real screen on a phone */
+  .dm.phonewrap{padding:0!important;background:none!important}
+  .dm .phone{width:100%;height:min(640px,78vh);border-radius:16px;padding:0;background:none;box-shadow:none}
+  .dm .scr{border-radius:16px;border:1px solid var(--ln)}
+  .dm .notch{display:none}
+  .dm .scr .phead{padding-top:16px!important}
 }
+.dm .show-m{display:none}
 </style>
 </head>
 <body>
@@ -605,7 +647,7 @@ html[dir=rtl] .dm .notch{transform:translateX(50%)}
   </div>
 </footer>
 
-<dialog class="modal" id="modal" aria-labelledby="mTitle">
+<dialog class="modal" id="modal" aria-labelledby="mTitle" tabindex="-1">
   <div class="mh"><h3 id="mTitle"></h3><span class="u mono" id="mUrl"></span><button class="x" id="mClose" aria-label="بستن">×</button></div>
   <div class="mb"><div id="mBody"></div><p class="mf" id="mFoot"></p></div>
 </dialog>
@@ -771,7 +813,7 @@ function dSms(root,pv){
   let log=[['d','$ python message_sender.py --config config.json'],['b','[listener] polling bot_queue every 2s …']],running=false,tok=false,nid=1049;
   const sts=[['در صف','Queued',''],['در حال ارسال','Sending','in'],['ارسال شد','Sent','ok'],['تلاش مجدد','Retrying','wa']];
   function draw(){root.innerHTML=`<div class="dm" style="--c:#1F8A6A;--cl:#DDF3EC"><div class="top"><span class="lg">✉</span><div><b>${t('سرویس ارسال خودکار پیامک','Automated SMS service')}</b><div class="mu mono" style="font-size:11px">message_sender.py · bot_queue</div></div><span class="sp"></span><button class="btn sm gh" data-a="add">${t('+ پیامک تست','+ Test SMS')}</button><button class="btn sm" data-a="run" ${running?'disabled':''}>${running?t('در حال اجرا…','Running…'):t('▶ اجرای سرویس','▶ Run listener')}</button></div>
-    <div class="body g2" style="grid-template-columns:1.25fr 1fr"><div class="dc tw"><h6>${t('صف ارسال (جدول bot_queue)','Send queue (bot_queue table)')}</h6><table><tr><th>id</th><th>${t('موبایل','Mobile')}</th><th>${t('متن','Text')}</th><th>${t('پنل','Panel')}</th><th>${t('وضعیت','Status')}</th></tr>${q.map(r=>`<tr><td class="mono">${r[0]}</td><td class="mono" style="font-size:11.5px">${r[1]}</td><td style="font-size:12px">${P(texts[r[2]])}</td><td>${r[3]?'<span class="bd in">ESB</span>':`<span class="bd">tsms</span>`}</td><td><span class="bd ${sts[r[4]][2]}">${P(sts[r[4]])}</span></td></tr>`).join('')}</table><p class="mu" style="font-size:11.5px;margin-top:8px">${t('اگر ستون «پنل» خالی باشد از tsms ارسال می‌شود؛ اگر مقدار داشته باشد از درگاه ESB با احراز هویت OAuth.','Empty “panel” → sent via tsms; otherwise via the ESB gateway with OAuth.')}</p></div>
+    <div class="body g2" style="grid-template-columns:1.25fr 1fr"><div class="dc tw"><h6>${t('صف ارسال (جدول bot_queue)','Send queue (bot_queue table)')}</h6><table><tr><th>id</th><th>${t('موبایل','Mobile')}</th><th class="hide-m">${t('متن','Text')}</th><th>${t('پنل','Panel')}</th><th>${t('وضعیت','Status')}</th></tr>${q.map(r=>`<tr><td class="mono">${r[0]}</td><td class="mono" style="font-size:11.5px">${r[1]}</td><td style="font-size:12px" class="hide-m">${P(texts[r[2]])}</td><td>${r[3]?'<span class="bd in">ESB</span>':`<span class="bd">tsms</span>`}</td><td><span class="bd ${sts[r[4]][2]}">${P(sts[r[4]])}</span></td></tr>`).join('')}</table><p class="mu" style="font-size:11.5px;margin-top:8px">${t('اگر ستون «پنل» خالی باشد از tsms ارسال می‌شود؛ اگر مقدار داشته باشد از درگاه ESB با احراز هویت OAuth.','Empty “panel” → sent via tsms; otherwise via the ESB gateway with OAuth.')}</p></div>
     <div class="term" id="lg" style="height:330px">${log.map(l=>`<div class="${l[0]}">${esc(l[1])}</div>`).join('')}</div></div></div>`;const lg=root.querySelector('#lg');lg.scrollTop=lg.scrollHeight}
   const ts=()=>new Date().toTimeString().slice(0,8);
   function step(){const r=q.find(x=>x[4]===0);if(!r){log.push(['b',`[${ts()}] queue empty — waiting …`]);running=false;draw();return}
@@ -894,11 +936,12 @@ function dShop(root,pv){
   function side(){if(step===2)return `<div class="fade" style="text-align:center;padding:20px 6px"><div style="font-size:32px">🎉</div><h5>${t('سفارش ثبت شد','Order placed')}</h5><p class="mu" style="font-size:12px">${t('کد رهگیری:','Tracking code:')} <b class="mono">SM-${48210+count()}</b></p><button class="btn gh sm" data-a="new">${t('خرید دوباره','Shop again')}</button></div>`;
     if(step===1)return `<div class="fade"><h5>${t('اطلاعات ارسال','Shipping details')}</h5><div class="fld"><label>${t('نام گیرنده','Recipient')}</label><input id="sn"></div><div class="fld"><label>${t('شهر','City')}</label><select><option>${t('یزد','Yazd')}</option><option>${t('تهران','Tehran')}</option><option>${t('اصفهان','Isfahan')}</option></select></div><div class="row" style="margin:8px 0"><span class="mu">${t('مبلغ قابل پرداخت','Payable')}</span><span class="sp"></span><b>${TM(total()+80000)}</b></div><button class="btn" style="width:100%" data-a="pay">${t('پرداخت (درگاه نمونه)','Pay (demo gateway)')}</button><button class="btn gh sm" style="width:100%;margin-top:6px" data-a="back">${t('بازگشت به سبد','Back to cart')}</button></div>`;
     const ks=Object.keys(cart);return `<h5>${t('سبد خرید','Cart')} <span class="bd c">${N(count())}</span></h5>${ks.length?ks.map(i=>`<div class="row fade" style="padding:6px 0;border-bottom:1px solid var(--ln);flex-wrap:nowrap"><span style="font-size:12.5px;flex:1">${P(items[i][0])}</span><button class="btn sm gh" style="padding:1px 8px" data-m="${i}">−</button><b>${N(cart[i])}</b><button class="btn sm gh" style="padding:1px 8px" data-p="${i}">+</button></div>`).join('')+`<div class="row" style="margin:10px 0"><span class="mu">${t('جمع','Subtotal')}</span><span class="sp"></span><b>${TM(total())}</b></div><button class="btn" style="width:100%" data-a="co">${t('ادامه خرید','Checkout')}</button>`:`<div class="empty">${t('سبد خالی است','Your cart is empty')}</div>`}`}
-  function draw(){root.innerHTML=`<div class="dm" style="--c:#1F6E8C;--cl:#DFF0F5;--bg:#FAF8F4"><nav class="snav"><span class="lg">${t('سفال‌سرای میبد','Meybod Pottery')}</span><a class="on">${t('فروشگاه','Shop')}</a><a>${t('درباره هنرمندان','Artisans')}</a><span class="sp"></span><span class="bd c">🛒 ${N(count())}</span></nav>
-    <div class="body g2" style="grid-template-columns:1fr 230px"><div class="prods">${items.map((it,i)=>`<div class="prod"><div class="ph" style="color:${it[2]};background:radial-gradient(circle at 50% 60%,${it[2]}30,#fff 70%)"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 20h28c0 10-6 18-14 18S10 30 10 20z"/><path d="M14 20c2-6 18-6 20 0"/></svg></div><div class="in"><b>${P(it[0])}</b><span style="font-size:12.5px">${TM(it[1])}</span><button class="btn sm" style="margin-top:auto" data-p="${i}">${t('افزودن به سبد','Add to cart')}</button></div></div>`).join('')}</div><div class="dc" style="align-self:start">${side()}</div></div></div>`}
+  function draw(){root.innerHTML=`<div class="dm" style="--c:#1F6E8C;--cl:#DFF0F5;--bg:#FAF8F4"><nav class="snav"><span class="lg">${t('سفال‌سرای میبد','Meybod Pottery')}</span><a class="on">${t('فروشگاه','Shop')}</a><a>${t('درباره هنرمندان','Artisans')}</a><span class="sp"></span><button class="bd c" data-a="tocart" style="padding:5px 12px">🛒 ${N(count())}</button></nav>
+    <div class="body g2" style="grid-template-columns:1fr 230px"><div class="prods">${items.map((it,i)=>`<div class="prod"><div class="ph" style="color:${it[2]};background:radial-gradient(circle at 50% 60%,${it[2]}30,#fff 70%)"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 20h28c0 10-6 18-14 18S10 30 10 20z"/><path d="M14 20c2-6 18-6 20 0"/></svg></div><div class="in"><b>${P(it[0])}</b><span style="font-size:12.5px">${TM(it[1])}</span><button class="btn sm" style="margin-top:auto" data-p="${i}">${t('افزودن به سبد','Add to cart')}</button></div></div>`).join('')}</div><div class="dc cartbox" style="align-self:start">${side()}</div></div></div>`}
   if(pv){cart={2:1,3:1}}draw();if(pv)return;
   root.onclick=e=>{const b=e.target.closest('button');if(!b)return;
-    if(b.dataset.p!=null){cart[b.dataset.p]=(cart[b.dataset.p]||0)+1;if(step===2)step=0;draw()}
+    if(b.dataset.p!=null){const fromGrid=!b.closest('.cartbox');cart[b.dataset.p]=(cart[b.dataset.p]||0)+1;if(step===2)step=0;draw();if(fromGrid)dtoast(root,t(`${P(items[b.dataset.p][0])} به سبد اضافه شد`,`${P(items[b.dataset.p][0])} added to cart`))}
+    if(b.dataset.a==='tocart')root.querySelector('.cartbox').scrollIntoView({behavior:'smooth',block:'center'});
     if(b.dataset.m!=null){cart[b.dataset.m]--;if(!cart[b.dataset.m])delete cart[b.dataset.m];draw()}
     if(b.dataset.a==='co'){step=1;draw()}if(b.dataset.a==='back'){step=0;draw()}
     if(b.dataset.a==='pay'){if(!root.querySelector('#sn').value.trim()){dtoast(root,t('نام گیرنده را وارد کنید','Enter recipient name'));return}step=2;draw();cart={}}
@@ -917,7 +960,7 @@ function dClinic(root,pv){
     <div class="body">${done?`<div class="dc fade" style="max-width:380px;margin:20px auto;text-align:center"><div style="font-size:30px">✅</div><h5>${t('نوبت شما ثبت شد','Your appointment is booked')}</h5><p>${P(docs[doc][0])}<br><b>${days[day]} · <span class="ltr">${slots[slot]}</span></b></p><p class="mu" style="font-size:12px">${t('کد پیگیری','Reference')} <b class="mono">LB-${done}</b> · ${t('پیامک یادآوری یک روز قبل ارسال می‌شود.','An SMS reminder is sent a day before.')}</p><button class="btn gh sm" data-a="again">${t('نوبت دیگر','Book another')}</button></div>`:`
     <h6>${t('۱. انتخاب پزشک','1. Choose a dentist')}</h6><div class="g3" style="margin-bottom:14px">${docs.map((d,i)=>`<button class="dc row" data-d="${i}" style="text-align:start;flex-wrap:nowrap;${i===doc?'border-color:var(--c);background:var(--cl)':''}"><span class="av">${P(d[0]).split(' ')[1][0]}</span><span><b style="font-size:12.5px;display:block">${P(d[0])}</b><span class="mu" style="font-size:11.5px">${P(d[1])}</span></span></button>`).join('')}</div>
     <h6>${t('۲. روز و ساعت','2. Day & time')}</h6><div class="chips" style="margin-bottom:10px">${days.map((d,i)=>`<button class="chip ${i===day?'on':''}" data-day="${i}">${d}</button>`).join('')}</div>
-    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px">${slots.map((s,i)=>{const off=taken(day,i);return `<button class="slot ${off?'off':''} ${slot===i?'on':''}" ${off?'disabled':''} data-s="${i}"><span class="ltr">${s}</span></button>`}).join('')}</div>
+    <div class="slots" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px">${slots.map((s,i)=>{const off=taken(day,i);return `<button class="slot ${off?'off':''} ${slot===i?'on':''}" ${off?'disabled':''} data-s="${i}"><span class="ltr">${s}</span></button>`}).join('')}</div>
     <div class="row"><input id="cm" class="ltr" placeholder="${t('شماره موبایل','Mobile number')}" style="max-width:220px" inputmode="tel"><button class="btn" data-a="ok" ${slot==null?'disabled':''}>${t('ثبت نوبت','Confirm booking')}</button></div>`}</div></div>`}
   if(pv)slot=2;draw();if(pv)return;
   root.onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=root.querySelector('#cm'),mv=m?m.value:'';
@@ -933,8 +976,8 @@ function dCafe(root,pv){
   const menu=[['hot',['اسپرسو','Espresso'],95000],['hot',['کاپوچینو','Cappuccino'],135000],['hot',['چای زعفرانی','Saffron tea'],110000],['cold',['آیس لاته','Iced latte'],150000],['cold',['شربت سکنجبین','Sekanjabin'],90000],['cake',['باقلوای یزدی','Yazdi baklava'],120000],['cake',['چیزکیک','Cheesecake'],185000]];
   let cat='hot',ord={},sent=false;
   const tot=()=>Object.entries(ord).reduce((a,[i,q])=>a+menu[i][2]*q,0),cnt=()=>Object.values(ord).reduce((a,b)=>a+b,0);
-  function draw(){root.innerHTML=`<div class="dm" style="--c:#7B4A2A;--cl:#F2E6DA;--bg:#EFE9E2;padding:18px 0"><div class="phone"><div class="scr"><div class="notch"></div>
-    <div style="padding:38px 16px 12px;background:linear-gradient(160deg,#4A2C1A,#7B4A2A);color:#fff"><b style="font-size:16px">${t('کافه بادگیر','Badgir Café')}</b><div style="font-size:11.5px;opacity:.75">${t('میز ۷ · منوی دیجیتال','Table 7 · Digital menu')}</div></div>
+  function draw(){root.innerHTML=`<div class="dm phonewrap" style="--c:#7B4A2A;--cl:#F2E6DA;--bg:#EFE9E2;padding:18px 0"><div class="phone"><div class="scr"><div class="notch"></div>
+    <div class="phead" style="padding:38px 16px 12px;background:linear-gradient(160deg,#4A2C1A,#7B4A2A);color:#fff"><b style="font-size:16px">${t('کافه بادگیر','Badgir Café')}</b><div style="font-size:11.5px;opacity:.75">${t('میز ۷ · منوی دیجیتال','Table 7 · Digital menu')}</div></div>
     ${sent?`<div class="fade" style="flex:1;display:grid;place-items:center;text-align:center;padding:20px"><div><div style="font-size:36px">☕</div><b>${t('سفارش به آشپزخانه رسید','Order sent to the bar')}</b><p class="mu" style="font-size:12px">${t('حدود ۸ دقیقه دیگر سر میز شماست.','About 8 minutes to your table.')}</p><button class="btn sm gh" data-a="new">${t('سفارش جدید','New order')}</button></div></div>`:`
     <div class="chips" style="padding:10px 12px;flex-wrap:nowrap;overflow:auto">${cats.map(c=>`<button class="chip ${cat===c[0]?'on':''}" data-c="${c[0]}" style="white-space:nowrap">${P(c[1])}</button>`).join('')}</div>
     <div style="flex:1;overflow:auto;padding:0 12px">${menu.map((m,i)=>m[0]!==cat?'':`<div class="row fade" style="background:#fff;border-radius:12px;padding:9px;margin-bottom:8px;flex-wrap:nowrap"><div class="ph" style="width:44px;height:44px;flex:none;border-radius:10px">☕</div><div style="flex:1"><b style="font-size:12.5px;display:block">${P(m[1])}</b><span class="mu" style="font-size:11.5px">${TM(m[2])}</span></div>${ord[i]?`<button class="btn sm gh" style="padding:0 8px" data-m="${i}">−</button><b>${N(ord[i])}</b>`:''}<button class="btn sm" style="padding:0 9px" data-p="${i}">+</button></div>`).join('')}</div>
@@ -973,7 +1016,7 @@ function dHotel(root,pv){
   function scr(){if(booked)return `<div class="fade" style="flex:1;display:grid;place-items:center;text-align:center;padding:20px"><div><div style="font-size:36px">🏡</div><b>${t('رزرو قطعی شد','Booking confirmed')}</b><p class="mu" style="font-size:12px">${P(L[sel][0])} · ${N(nights)} ${t('شب','nights')}</p><button class="btn sm gh" data-a="home">${t('بازگشت','Back')}</button></div></div>`;
     if(sel!=null){const h=L[sel];return `<div class="fade" style="flex:1;overflow:auto"><div style="height:150px;background:linear-gradient(160deg,${h[4]},#3a2a1e);position:relative"><button data-a="home" style="position:absolute;top:40px;inset-inline-start:12px;background:#fff;border-radius:50%;width:30px;height:30px">${t('→','←')}</button></div><div style="padding:14px"><b style="font-size:16px">${P(h[0])}</b><div class="mu" style="font-size:12px">📍 ${P(h[1])} · ★ ${N(h[3])}</div><p style="font-size:12px;margin:8px 0">${t('اتاق‌های دور حیاط با حوض و بادگیر، صبحانه سنتی و تور پیاده شهر تاریخی.','Rooms around a courtyard with a pool and windcatcher, traditional breakfast and an old-town walking tour.')}</p><div class="row" style="background:#fff;border-radius:12px;padding:8px 10px"><span style="font-size:12.5px">${t('تعداد شب','Nights')}</span><span class="sp"></span><button class="btn sm gh" style="padding:0 9px" data-n="-1">−</button><b>${N(nights)}</b><button class="btn sm gh" style="padding:0 9px" data-n="1">+</button></div><div class="row" style="margin:12px 0"><span class="mu">${t('جمع','Total')}</span><span class="sp"></span><b>${TM(h[2]*nights)}</b></div><button class="btn" style="width:100%" data-a="book">${t('رزرو و پرداخت','Book & pay')}</button></div></div>`}
     return `<div style="flex:1;overflow:auto;padding:0 12px"><input placeholder="🔍 ${t('جستجوی اقامتگاه در یزد','Search stays in Yazd')}" style="margin:10px 0;border-radius:12px">${L.map((h,i)=>`<button class="fade" data-h="${i}" style="display:block;width:100%;text-align:start;background:#fff;border-radius:14px;overflow:hidden;margin-bottom:10px"><div style="height:86px;background:linear-gradient(160deg,${h[4]},#3a2a1e)"></div><div style="padding:8px 10px"><b style="font-size:13px">${P(h[0])}</b><div class="row mu" style="font-size:11.5px"><span>${P(h[1])}</span><span class="sp"></span><span>★ ${N(h[3])}</span></div><div style="font-size:12px">${TM(h[2])} <span class="mu">/ ${t('شب','night')}</span></div></div></button>`).join('')}</div>`}
-  function draw(){root.innerHTML=`<div class="dm" style="--c:#B8642E;--cl:#F6E7DA;--bg:#ECE6DF;padding:18px 0"><div class="phone"><div class="scr"><div class="notch"></div><div style="padding:38px 14px 4px"><b style="font-size:16px">${t('اقامت یزد','Stay Yazd')}</b><div class="mu" style="font-size:11.5px">${t('اپلیکیشن رزرو اقامتگاه سنتی','Traditional stays booking app')}</div></div>${scr()}<div class="row" style="justify-content:space-around;padding:8px 0 14px;background:#fff;border-top:1px solid var(--ln);font-size:11px">${[['🏠',t('خانه','Home')],['❤',t('علاقه‌مندی','Saved')],['🧾',t('رزروها','Trips')],['👤',t('پروفایل','Profile')]].map((x,i)=>`<span style="text-align:center;color:${i===0?'var(--c)':'var(--mu)'}">${x[0]}<br>${x[1]}</span>`).join('')}</div></div></div></div>`}
+  function draw(){root.innerHTML=`<div class="dm phonewrap" style="--c:#B8642E;--cl:#F6E7DA;--bg:#ECE6DF;padding:18px 0"><div class="phone"><div class="scr"><div class="notch"></div><div class="phead" style="padding:38px 14px 4px"><b style="font-size:16px">${t('اقامت یزد','Stay Yazd')}</b><div class="mu" style="font-size:11.5px">${t('اپلیکیشن رزرو اقامتگاه سنتی','Traditional stays booking app')}</div></div>${scr()}<div class="row" style="justify-content:space-around;padding:8px 0 14px;background:#fff;border-top:1px solid var(--ln);font-size:11px">${[['🏠',t('خانه','Home')],['❤',t('علاقه‌مندی','Saved')],['🧾',t('رزروها','Trips')],['👤',t('پروفایل','Profile')]].map((x,i)=>`<span style="text-align:center;color:${i===0?'var(--c)':'var(--mu)'}">${x[0]}<br>${x[1]}</span>`).join('')}</div></div></div></div>`}
   draw();if(pv)return;
   root.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.h!=null){sel=+b.dataset.h;nights=2}if(b.dataset.n)nights=Math.max(1,nights+ +b.dataset.n);if(b.dataset.a==='home'){sel=null;booked=false}if(b.dataset.a==='book')booked=true;draw()};
 }
@@ -982,8 +1025,8 @@ function dHotel(root,pv){
 function dAnalytics(root,pv){
   const R={w:{lb:[['ش','Sa'],['ی','Su'],['د','Mo'],['س','Tu'],['چ','We'],['پ','Th'],['ج','Fr']],v:[42,51,47,63,58,72,39],k:[372,'12.4',1840,'3.1']},m:{lb:Array.from({length:10},(_,i)=>[N(i*3+1),String(i*3+1)]),v:[210,240,228,265,290,276,310,335,322,360],k:[8420,'11.8',41200,'3.4']},y:{lb:[['فرو','Apr'],['ارد','May'],['خرد','Jun'],['تیر','Jul'],['مرد','Aug'],['شهر','Sep'],['مهر','Oct'],['آبا','Nov']],v:[5.1,5.8,6.2,6.0,7.1,7.6,8.0,8.4],k:[96300,'10.9',468000,'3.6']}};
   let r='m';
-  function chart(d){const W=520,H=170,mx=Math.max(...d.v)*1.1,mn=Math.min(...d.v)*.8,x=i=>20+i*(W-40)/(d.v.length-1),y=v=>H-20-(v-mn)/(mx-mn)*(H-40);const pts=d.v.map((v,i)=>`${x(i)},${y(v)}`).join(' ');
-    return `<svg class="ch" viewBox="0 0 ${W} ${H}" style="direction:ltr">${[0,1,2,3].map(i=>`<line x1="20" x2="${W-20}" y1="${20+i*(H-40)/3}" y2="${20+i*(H-40)/3}" stroke="#ECEDF1"/>`).join('')}<polygon points="20,${H-20} ${pts} ${W-20},${H-20}" fill="var(--c)" opacity=".1"/><polyline points="${pts}" fill="none" stroke="var(--c)" stroke-width="2.5" stroke-linejoin="round"/>${d.v.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="#fff" stroke="var(--c)" stroke-width="2"/><text x="${x(i)}" y="${H-3}" font-size="10" text-anchor="middle" fill="#8A8D98" font-family="Vazirmatn,Tahoma">${P(d.lb[i])}</text>`).join('')}</svg>`}
+  function chart(d){const nr=root.clientWidth>0&&root.clientWidth<520,W=nr?340:520,H=nr?200:170,mx=Math.max(...d.v)*1.1,mn=Math.min(...d.v)*.8,x=i=>20+i*(W-40)/(d.v.length-1),y=v=>H-20-(v-mn)/(mx-mn)*(H-40);const pts=d.v.map((v,i)=>`${x(i)},${y(v)}`).join(' ');
+    return `<svg class="ch" viewBox="0 0 ${W} ${H}" style="direction:ltr">${[0,1,2,3].map(i=>`<line x1="20" x2="${W-20}" y1="${20+i*(H-40)/3}" y2="${20+i*(H-40)/3}" stroke="#ECEDF1"/>`).join('')}<polygon points="20,${H-20} ${pts} ${W-20},${H-20}" fill="var(--c)" opacity=".1"/><polyline points="${pts}" fill="none" stroke="var(--c)" stroke-width="2.5" stroke-linejoin="round"/>${d.v.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="#fff" stroke="var(--c)" stroke-width="2"/>${!nr||i%2===0||d.v.length<9?`<text x="${x(i)}" y="${H-3}" font-size="${nr?12:10}" text-anchor="middle" fill="#8A8D98" font-family="Vazirmatn,Tahoma">${P(d.lb[i])}</text>`:''}`).join('')}</svg>`}
   function draw(){const d=R[r];root.innerHTML=`<div class="dm" style="--c:#5B4BDB;--cl:#E9E6FC"><div class="top"><span class="lg">▦</span><b>${t('داشبورد مدیریتی فروش','Sales management dashboard')}</b><span class="sp"></span><div class="chips">${[['w',t('۷ روز','7 days')],['m',t('۳۰ روز','30 days')],['y',t('امسال','This year')]].map(x=>`<button class="chip ${r===x[0]?'on':''}" data-r="${x[0]}">${x[1]}</button>`).join('')}</div></div>
     <div class="body fade"><div class="kpis"><div class="kpi"><small>${t('سفارش‌ها','Orders')}</small><b>${N(d.k[0])}</b><em>▲ ${N(+d.k[1])}${PC()}</em></div><div class="kpi"><small>${t('نرخ تبدیل','Conversion')}</small><b>${N(+d.k[3])}${PC()}</b><em>▲ ${N(0.4)}</em></div><div class="kpi"><small>${t('بازدید','Visits')}</small><b>${N(d.k[2])}</b><em>▲ ${N(8)}${PC()}</em></div><div class="kpi"><small>${t('مرجوعی','Returns')}</small><b>${N(1.2)}${PC()}</b><em class="dn">▼ ${N(0.3)}</em></div></div>
     <div class="g2"><div class="dc"><h6>${r==='y'?t('فروش ماهانه (میلیارد تومان)','Monthly revenue (B Toman)'):t('سفارش‌ها','Orders')}</h6>${chart(d)}</div><div class="dc"><h6>${t('پرفروش‌ترین‌ها','Top products')}</h6>${[[t('ست چای','Tea set'),82],[t('گلدان دست‌ساز','Vase'),64],[t('کاسه سفالی','Bowl'),51],[t('تنگ فیروزه‌ای','Jug'),37]].map(p=>`<div style="margin:7px 0"><div class="row" style="font-size:12.5px"><span>${p[0]}</span><span class="sp"></span><span class="mu">${N(p[1])}</span></div><div class="prog"><i style="width:${p[1]}%"></i></div></div>`).join('')}<p class="mu" style="font-size:11.5px;margin-top:10px">${t('داده‌ها مستقیم از پایگاه داده فروش خوانده می‌شود.','Data is read live from the sales database.')}</p></div></div></div></div>`}
@@ -1094,7 +1137,7 @@ function applyStatic(){
 let filter='all';
 function renderGrid(){
   $('#grid').innerHTML=PROJECTS.map(p=>`<article class="card rv in ${filter!=='all'&&p.k!==filter?'hide':''}" id="p-${p.id}">
-    <div class="pv" style="--pv-bg:${p.bg};--pv-orb:${p.orb}" data-open="${p.id}" role="button" tabindex="0" aria-label="${U('open')}: ${P(p.title)}"><span class="orb"></span><div class="frame"><div class="fbar mono">${p.url}</div><div class="stage" inert aria-hidden="true"></div></div><div class="hint"><span>${U('open')} ↗</span></div></div>
+    <div class="pv" style="--pv-bg:${p.bg};--pv-orb:${p.orb}" data-open="${p.id}" role="button" tabindex="0" aria-label="${U('open')}: ${P(p.title)}"><span class="orb"></span><div class="frame"><div class="fbar mono">${p.url}</div><div class="stage dmw" inert aria-hidden="true"></div></div><div class="hint"><span>${U('open')} ↗</span></div></div>
     <div class="cb"><div class="tags"><span class="tag">${P(p.cat)}</span><span class="tag ${p.k==='sim'?'sim':'live'}">${p.status?P(p.status):U(p.k)}</span></div><h3>${P(p.title)}</h3><p>${P(p.desc)}</p><div class="stack">${p.stack.map(s=>`<span>${s}</span>`).join('')}</div>
     <div class="act"><button class="btn ${p.k==='sim'?'btn-line':'btn-dark'}" data-open="${p.id}">${U('demo')} ↗</button>${p.role?`<span class="role">${P(p.role)}</span>`:''}</div></div></article>`).join('')+
     `<article class="card cta rv in"><span class="tag" style="align-self:flex-start;position:relative">${t('جای پروژه شما','Your project here')}</span><h3>${t('کارت بعدی می‌تواند مال شما باشد','The next card could be yours')}</h3><p>${t('ایده‌تان را بگویید؛ نمونه اولیه را زودتر از آنچه فکر می‌کنید می‌بینید.','Share your idea — you’ll see a prototype sooner than you think.')}</p><a href="#contact" class="btn btn-acc">${t('شروع گفتگو','Start a conversation')} <span class="arr">${LANG==='fa'?'←':'→'}</span></a></article>`;
@@ -1103,7 +1146,7 @@ function renderGrid(){
   const c={all:PROJECTS.length,real:PROJECTS.filter(p=>p.k==='real').length,sim:PROJECTS.filter(p=>p.k==='sim').length};
   $$('#filters [data-c]').forEach(s=>s.textContent=N(c[s.dataset.c]));
 }
-function fitPreviews(){$$('.pv .stage').forEach(s=>{const w=s.parentElement.clientWidth;if(w)s.style.transform=`scale(${w/760})`})}
+function fitPreviews(){const SW=innerWidth<720?480:760;$$('.pv .stage').forEach(s=>{const w=s.parentElement.clientWidth;s.style.width=SW+'px';if(w)s.style.transform=`scale(${w/SW})`})}
 
 /* ===== services, steps, faq, form ===== */
 function renderRest(){
@@ -1120,7 +1163,7 @@ function renderRest(){
 
 /* ===== modal ===== */
 let openId=null;
-function openDemo(id){const p=PROJECTS.find(x=>x.id===id);if(!p)return;openId=id;$('#mTitle').textContent=P(p.title);$('#mUrl').textContent=p.url;$('#mFoot').textContent=U('mfoot');const b=$('#mBody');b.innerHTML='';const r=document.createElement('div');b.appendChild(r);p.fn(r,false);const m=$('#modal');if(!m.open)m.showModal();
+function openDemo(id){const p=PROJECTS.find(x=>x.id===id);if(!p)return;openId=id;$('#mTitle').textContent=P(p.title);$('#mUrl').textContent=p.url;$('#mFoot').textContent=U('mfoot');const b=$('#mBody');b.innerHTML='';const r=document.createElement('div');r.className='dmw';b.appendChild(r);p.fn(r,false);const m=$('#modal');if(!m.open)m.showModal();m.focus();$('.mb').scrollTop=0;
   try{history.replaceState(null,'','#demo-'+id)}catch(e){}}
 function closeDemo(){const m=$('#modal');m.close()}
 $('#modal').addEventListener('close',()=>{openId=null;$('#mBody').innerHTML='';try{history.replaceState(null,'','#work')}catch(e){}});
