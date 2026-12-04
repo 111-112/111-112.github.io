@@ -46,6 +46,23 @@ h1,h2,h3{text-wrap:balance;margin:0}
 </header>
 
 <style>
+.deal{background:var(--accent);color:#fff;border-radius:14px;padding:18px 20px;display:flex;align-items:center;gap:18px}
+.deal .big{font-size:46px;font-weight:800;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.deal .big small{font-size:20px;margin-inline-start:2px}
+.deal div{display:flex;flex-direction:column;gap:2px}
+.deal b{font-size:19px;font-weight:800;line-height:1.5}
+.deal span{font-size:13.5px;opacity:.9;line-height:1.7}
+@media (max-width:420px){.deal{flex-direction:column;align-items:flex-start;gap:8px}.deal .big{font-size:40px}}
+</style>
+<section class="deal">
+  <span class="big">۳۰٪<small>ارزان‌تر</small></span>
+  <div>
+    <b>حدود یک‌سوم زیر میانگین قیمت شرکت‌های طراحی سایت</b>
+    <span>قیمت‌ها از میانگین تعرفه‌های اعلام‌شده شرکت‌های تهران و یزد در سال‌های ۱۴۰۴ و ۱۴۰۵ حساب شده و حدود ۳۰٪ از آن کمتر است. چون مستقیم با خود برنامه‌نویس کار می‌کنید و هزینه شرکت و واسطه ندارید.</span>
+  </div>
+</section>
+
+<style>
 .levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .lv{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:2px}
 .lv b{font-size:15px}
